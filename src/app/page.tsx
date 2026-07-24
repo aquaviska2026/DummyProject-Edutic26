@@ -1,66 +1,98 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client';
+
+import { useState } from 'react';
+import Header from '@/components/Header';
+import FeaturedCard from '@/components/FeaturedCard';
+import SensorCard from '@/components/SensorCard';
+
+
 
 export default function Home() {
+  const [data, setData] = useState({
+    ph: 9,
+    tds: 210,
+    do: 7.5,
+    turbidity: 2.1,
+    temperature: 2.8,
+  });
+
+  const calculateWQI = (currentData: typeof data) => {
+    const phScore = Math.max(0, 100 - (Math.abs(currentData.ph - 7) / 1.5 * 50));
+    const tdsScore = Math.max(0, 100 - (currentData.tds / 300 * 30));
+    const doScore = Math.min(100, Math.max(0, (currentData.do / 8) * 100));
+    const turbScore = Math.max(0, 100 - (currentData.turbidity / 5 * 30));
+    const tempScore = Math.max(0, 100 - (Math.abs(currentData.temperature - 25) / 5 * 30));
+
+    const totalScore = (phScore + tdsScore + doScore + turbScore + tempScore) / 5;
+    return Math.round(totalScore * 10) / 10;
+  };
+
+  const currentWqi = calculateWQI(data);
+
+
+
+  // Determine status logic
+  const getPhStatus = (ph: number) => ph >= 6.5 && ph <= 8.5 ? 'Normal' : 'Bahaya';
+  const getTdsStatus = (tds: number) => tds < 300 ? 'Normal' : tds < 500 ? 'Waspada' : 'Bahaya';
+  const getDoStatus = (doVal: number) => doVal > 6 ? 'Normal' : doVal > 4 ? 'Waspada' : 'Bahaya';
+  const getTurbidityStatus = (turb: number) => turb < 5 ? 'Normal' : turb < 10 ? 'Waspada' : 'Bahaya';
+  const getTempStatus = (temp: number) => temp >= 20 && temp <= 30 ? 'Normal' : 'Bahaya';
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <Header />
+
+      <FeaturedCard
+        score={currentWqi}
+        status={currentWqi > 80 ? 'Normal' : currentWqi > 50 ? 'Waspada' : 'Bahaya'}
+      />
+
+      <div style={{
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gap: '24px'
+      }}>
+        <SensorCard
+          title="Tingkat Keasaman (pH)"
+          value={data.ph.toFixed(2)}
+          unit="pH"
+          icon="🧪"
+          status={getPhStatus(data.ph)}
+          description="Sensor pH - Tingkat keasaman air"
         />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        <SensorCard
+          title="Total Dissolved Solids"
+          value={data.tds.toFixed(0)}
+          unit="ppm"
+          icon="💧"
+          status={getTdsStatus(data.tds)}
+          description="TDS Meter - Partikel terlarut"
+        />
+        <SensorCard
+          title="Dissolved Oxygen"
+          value={data.do.toFixed(2)}
+          unit="mg/L"
+          icon="💨"
+          status={getDoStatus(data.do)}
+          description="DO Sensor - Oksigen terlarut"
+        />
+        <SensorCard
+          title="Kekeruhan Air"
+          value={data.turbidity.toFixed(2)}
+          unit="NTU"
+          icon="🌫️"
+          status={getTurbidityStatus(data.turbidity)}
+          description="Turbidity Sensor - Kejernihan air"
+        />
+        <SensorCard
+          title="Suhu Air"
+          value={data.temperature.toFixed(1)}
+          unit="°C"
+          icon="🌡️"
+          status={getTempStatus(data.temperature)}
+          description="DS18B20 - Suhu cairan"
+        />
+      </div>
+    </>
   );
 }
