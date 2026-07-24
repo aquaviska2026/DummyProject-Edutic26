@@ -1,3 +1,5 @@
+import styles from './dashboardComponents.module.css';
+
 export default function FeaturedCard({ score, status }: { score: number, status: string }) {
   let statusColor = 'var(--status-normal)';
   let statusBg = 'var(--status-normal-bg)';
@@ -11,49 +13,36 @@ export default function FeaturedCard({ score, status }: { score: number, status:
   }
 
   return (
-    <div className="card" style={{ marginBottom: '24px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <h3 style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+    <div className={`card ${styles.featuredCard}`}>
+      <div className={styles.featuredHeader}>
+        <h3 className={styles.featuredTitle}>
           INDEKS KUALITAS AIR
         </h3>
-        <div style={{
-          padding: '4px 12px',
-          borderRadius: '16px',
-          background: statusBg,
-          color: statusColor,
-          fontSize: '12px',
-          fontWeight: 600,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px'
-        }}>
+        <div 
+          className={styles.statusBadge}
+          style={{ background: statusBg, color: statusColor }}
+        >
           {status}
         </div>
       </div>
       
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px', marginBottom: '16px' }}>
-        <span style={{ fontSize: '48px', fontWeight: 700, color: statusColor, lineHeight: 1 }}>
+      <div className={styles.scoreContainer}>
+        <span className={styles.scoreValue} style={{ color: statusColor }}>
           {score.toFixed(1)}
         </span>
-        <span style={{ fontSize: '20px', color: 'var(--text-muted)', fontWeight: 500 }}>
+        <span className={styles.scoreMax}>
           / 100
         </span>
       </div>
 
-      <div style={{ position: 'relative', width: '100%', height: '8px', background: 'var(--border)', borderRadius: '4px', overflow: 'hidden' }}>
-        <div style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          height: '100%',
-          width: `${score}%`,
-          background: statusColor,
-          borderRadius: '4px',
-          transition: 'width 1s ease-in-out'
-        }}></div>
+      <div className={styles.progressBarContainer}>
+        <div 
+          className={styles.progressBarFill}
+          style={{ width: `${score}%`, background: statusColor }}
+        ></div>
       </div>
       
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '8px', fontSize: '12px', color: 'var(--text-muted)' }}>
+      <div className={styles.progressLabels}>
         <span>0 (Sangat Buruk)</span>
         <span>50 (Sedang)</span>
         <span>100 (Sangat Baik)</span>

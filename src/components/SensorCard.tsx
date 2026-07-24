@@ -1,3 +1,5 @@
+import styles from './dashboardComponents.module.css';
+
 interface SensorCardProps {
   title: string;
   value: number | string;
@@ -20,57 +22,32 @@ export default function SensorCard({ title, value, unit, status, icon, descripti
   }
 
   return (
-    <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-        <div style={{
-          width: '40px',
-          height: '40px',
-          borderRadius: '8px',
-          background: 'var(--background)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          fontSize: '20px'
-        }}>
+    <div className={`card ${styles.sensorCard}`}>
+      <div className={styles.sensorHeader}>
+        <div className={styles.sensorIcon}>
           {icon}
         </div>
-        <div style={{
-          padding: '4px 12px',
-          borderRadius: '16px',
-          background: statusBg,
-          color: statusColor,
-          fontSize: '12px',
-          fontWeight: 600,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px'
-        }}>
-          <span style={{
-            width: '6px',
-            height: '6px',
-            borderRadius: '50%',
-            background: statusColor,
-            display: 'inline-block'
-          }}></span>
+        <div 
+          className={styles.statusBadge}
+          style={{ background: statusBg, color: statusColor }}
+        >
+          <span 
+            className={styles.statusDot}
+            style={{ background: statusColor }}
+          ></span>
           {status}
         </div>
       </div>
 
       <div>
-        <h3 style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
+        <h3 className={styles.sensorTitle}>
           {title}
         </h3>
-        <div style={{ margin: '8px 0 4px', display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-          <span style={{ fontSize: '32px', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1 }}>
-            {value}
-          </span>
-          <span style={{ fontSize: '16px', color: 'var(--text-muted)', fontWeight: 500 }}>
-            {unit}
-          </span>
+        <div className={styles.sensorValueContainer}>
+          <span className={styles.sensorValue}>{value}</span>
+          <span className={styles.sensorUnit}>{unit}</span>
         </div>
-        <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>
-          {description}
-        </p>
+        <p className={styles.sensorDescription}>{description}</p>
       </div>
     </div>
   );
