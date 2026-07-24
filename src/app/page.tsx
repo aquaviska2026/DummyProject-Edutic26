@@ -35,18 +35,22 @@ function Hero() {
         </p>
         <div className={styles.heroButtons}>
           <Link href="/dashboard" className={styles.btnPrimary}>
-            Lihat Dashboard Live
+            Eksplorasi Perangkat
           </Link>
           <a href="#carakerja" className={styles.btnSecondary}>
-            Pelajari Cara Kerja
+            Lihat Dashboard
           </a>
         </div>
       </div>
       <div className={styles.heroImageContainer}>
-        <div style={{ position: 'relative', width: '100%', maxWidth: '600px', height: '400px', background: '#f8fafc', borderRadius: '16px', overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
-            [Ilustrasi Sensor Aquaviska]
-          </div>
+        <div style={{ position: 'relative', width: '100%', maxWidth: '600px', height: '400px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
+          <Image
+            src="/hero_sensor.png"
+            alt="Ilustrasi Sensor Aquaviska"
+            fill
+            style={{ objectFit: 'cover' }}
+            priority
+          />
         </div>
       </div>
     </div>
@@ -63,34 +67,60 @@ function Features() {
           parameter krusial budidaya air.
         </p>
       </div>
-      <div className={styles.featuresGrid}>
-        <div className={styles.featureCard}>
-          <div className={styles.featureIcon}><BeakerIcon width={24} /></div>
-          <h3 className={styles.featureTitle}>pH & Suhu Presisi</h3>
-          <p className={styles.featureDesc}>
-            Sensor elektroda kaca anti-fouling untuk pH, digabungkan dengan probe
-            termistor digital dengan akurasi hingga ±0.1°C.
-          </p>
+      <div className={styles.featuresLayout}>
+        {/* Left Column */}
+        <div className={styles.featuresLeft}>
+          <div className={styles.featuresLeftHeader}>
+            <div className={styles.featuresLeftHeaderIcon}><CogIcon width={24} /></div>
+            <div>
+              <h3>Multi-Parameter Probes</h3>
+              <p>Pemantauan simultan parameter vital air dengan kalibrasi otomatis.</p>
+            </div>
+          </div>
+          
+          <div className={styles.featuresSubGrid}>
+            <div className={styles.subFeatureCard}>
+              <div className={styles.subFeatureHeader}>
+                <BeakerIcon width={20} />
+                <h4>Derajat Keasaman (pH)</h4>
+              </div>
+              <p className={styles.subFeatureDesc}>Resolusi hingga ±0.01 pH, untuk deteksi dini kondisi air yang spesifik.</p>
+            </div>
+            <div className={styles.subFeatureCard}>
+              <div className={styles.subFeatureHeader}>
+                <SparklesIcon width={20} />
+                <h4>Dissolved Oxygen (DO)</h4>
+              </div>
+              <p className={styles.subFeatureDesc}>Memastikan pasokan oksigen kritis bagi biota budidaya terjaga.</p>
+            </div>
+            <div className={styles.subFeatureCard}>
+              <div className={styles.subFeatureHeader}>
+                <BeakerIcon width={20} />
+                <h4>TDS & Salinitas</h4>
+              </div>
+              <p className={styles.subFeatureDesc}>Memantau kandungan padatan untuk dukungan ekosistem tepat.</p>
+            </div>
+            <div className={styles.subFeatureCard}>
+              <div className={styles.subFeatureHeader}>
+                <FireIcon width={20} />
+                <h4>Suhu & Turbidity</h4>
+              </div>
+              <p className={styles.subFeatureDesc}>Akurasi suhu presisi dan pengukur kekeruhan real-time.</p>
+            </div>
+          </div>
         </div>
-        <div className={styles.featureCard}>
-          <div className={styles.featureIcon}><SparklesIcon width={24} /></div>
-          <h3 className={styles.featureTitle}>Multi-Parameter Probes</h3>
-          <p className={styles.featureDesc}>
-            Ukur Oksigen Terlarut (DO), Total Dissolved Solids (TDS), dan Kekeruhan secara
-            bersamaan menggunakan satu alat modular ringkas yang hemat daya.
+
+        {/* Right Column */}
+        <div className={styles.featuresRight}>
+          <SunIcon className={styles.featuresRightIcon} />
+          <h3>Solar-Powered Autonomy</h3>
+          <p>
+            Uptime 24/7 tanpa infrastruktur listrik eksternal. Perangkat menggunakan
+            panel surya untuk operasi sepanjang tahun.
           </p>
-        </div>
-        <div className={styles.featureCard}>
-          <div className={styles.featureIcon}><SunIcon width={24} /></div>
-          <h3 className={styles.featureTitle}>Solar-Powered Autonomy</h3>
-          <p className={styles.featureDesc}>
-            Uptime 24/7 tanpa infrastruktur listrik. Dilengkapi panel surya 50W dan
-            baterai LiFePO4 yang awet hingga bertahun-tahun di kondisi ekstrem.
-          </p>
-          <div style={{ marginTop: '16px' }}>
-            <span className={`${styles.heroBadge} ${styles.badgeGreen}`} style={{ marginBottom: 0, fontSize: '11px' }}>
-              Baterai Cadangan 48 Jam
-            </span>
+          <div className={styles.featuresRightBadge}>
+            <CheckCircleIcon width={16} />
+            Baterai Cadangan 48 Jam
           </div>
         </div>
       </div>
@@ -115,8 +145,13 @@ function Connectivity() {
         </ul>
       </div>
       <div className={styles.connImage}>
-        <div style={{ width: '100%', height: '300px', background: '#f1f5f9', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#94a3b8' }}>
-          [Visualisasi Konektivitas Cloud]
+        <div style={{ position: 'relative', width: '100%', height: '300px', borderRadius: '12px', overflow: 'hidden' }}>
+          <Image
+            src="/cloud_connectivity.png"
+            alt="Visualisasi Konektivitas Cloud"
+            fill
+            style={{ objectFit: 'cover' }}
+          />
         </div>
       </div>
     </div>
@@ -131,20 +166,30 @@ function HowItWorks() {
         <p className={styles.sectionSubtitle}>Sederhana untuk dipasang, cerdas untuk dioperasikan.</p>
       </div>
       <div className={styles.stepsGrid}>
+        <div className={styles.timelineLine}></div>
         <div className={styles.stepCard}>
+          <div className={styles.stepIconWrapper}>
+            <MapPinIcon />
+          </div>
           <div className={styles.stepLabel}>LANGKAH 1</div>
           <h3 className={styles.stepTitle}>Pasang & Lupakan</h3>
-          <p className={styles.stepDesc}>Deployment mandiri. Tempatkan pelampung sensor di area tambak dan nyalakan perangkat tanpa perlu konfigurasi rumit.</p>
+          <p className={styles.stepDesc}>Deployment mandiri. Tempatkan pelampung di area tambak dan sistem menyala secara otomatis.</p>
         </div>
         <div className={styles.stepCard}>
+          <div className={styles.stepIconWrapper}>
+            <CpuChipIcon />
+          </div>
           <div className={styles.stepLabel}>LANGKAH 2</div>
-          <h3 className={styles.stepTitle}>Transmisi Otomatis</h3>
-          <p className={styles.stepDesc}>Sistem secara otomatis mengumpulkan data per menit dan mengirimkannya ke cloud lewat jaringan nirkabel.</p>
+          <h3 className={styles.stepTitle}>Sensor Bekerja Cerdas</h3>
+          <p className={styles.stepDesc}>Perangkat memantau kondisi air secara live dan mengirim data nirkabel ke sistem cloud.</p>
         </div>
         <div className={styles.stepCard}>
+          <div className={styles.stepIconWrapper}>
+            <CloudArrowUpIcon />
+          </div>
           <div className={styles.stepLabel}>LANGKAH 3</div>
-          <h3 className={styles.stepTitle}>Aksi Berbasis Data</h3>
-          <p className={styles.stepDesc}>Terima notifikasi via WhatsApp/App/Email jika parameter berada di luar batas aman. Ambil tindakan dengan cepat dan sigap.</p>
+          <h3 className={styles.stepTitle}>Notifikasi & Tindakan</h3>
+          <p className={styles.stepDesc}>Terima alert via WhatsApp dan App jika parameter berada di luar batas aman.</p>
         </div>
       </div>
     </div>
@@ -155,7 +200,12 @@ function WhyUs() {
   return (
     <div id="manfaat" className={styles.whyUsSection}>
       <div className={styles.whyUsImage}>
-        <div style={{ position: 'absolute', inset: 0, background: '#cbd5e1' }}></div>
+        <Image
+          src="/pond_landscape.png"
+          alt="Pemandangan Tambak"
+          fill
+          style={{ objectFit: 'cover' }}
+        />
         <div className={styles.whyUsQuote}>
           <p className={styles.whyUsQuoteText}>
             "Sejak pakai sistem cerdas ini, rasio kematian udang kami turun drastis
@@ -209,9 +259,14 @@ function CTA() {
         Bergabunglah dengan petambak modern lainnya yang telah mentransformasi
         kualitas tambak mereka dengan teknologi data Aquaviska.
       </p>
-      <Link href="/dashboard" className={styles.btnPrimaryLight}>
-        Lihat Demo Dashboard Sekarang
-      </Link>
+      <div className={styles.ctaButtons}>
+        <Link href="/contact" className={styles.btnPrimaryLight}>
+          Konsultasi Sekarang
+        </Link>
+        <Link href="/sales" className={styles.btnSecondaryLight}>
+          Hubungi Penjualan
+        </Link>
+      </div>
     </div>
   );
 }

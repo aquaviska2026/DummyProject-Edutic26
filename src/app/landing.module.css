@@ -128,47 +128,134 @@
   margin: 0 auto;
 }
 
-.featuresGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+.featuresLayout {
+  display: flex;
   gap: 32px;
+  align-items: stretch;
+  margin-top: 40px;
 }
 
-.featureCard {
-  background: #f8fafc;
-  padding: 32px;
+.featuresLeft {
+  flex: 2;
+  background: white;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
-  text-align: left;
-  transition: transform 0.3s ease;
+  padding: 32px;
 }
 
-.featureCard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-}
-
-.featureIcon {
-  width: 48px;
-  height: 48px;
-  background: #e0f2fe;
-  color: #0077b6;
-  border-radius: 12px;
+.featuresLeftHeader {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 16px;
   margin-bottom: 24px;
 }
 
-.featureTitle {
+.featuresLeftHeaderIcon {
+  width: 40px;
+  height: 40px;
+  background: #e0f2fe;
+  color: #0077b6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.featuresLeftHeader h3 {
   font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 12px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
   color: #1e293b;
 }
 
-.featureDesc {
+.featuresLeftHeader p {
+  margin: 0;
   color: #64748b;
+  font-size: 14px;
+}
+
+.featuresSubGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.subFeatureCard {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.subFeatureHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.subFeatureHeader svg {
+  color: #0077b6;
+}
+
+.subFeatureHeader h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+  color: #1e293b;
+}
+
+.subFeatureDesc {
+  font-size: 13px;
+  color: #64748b;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.featuresRight {
+  flex: 1;
+  background: #0f766e;
+  border-radius: 16px;
+  padding: 32px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.featuresRightIcon {
+  width: 40px;
+  height: 40px;
+  color: #ccfbf1;
+  margin-bottom: 24px;
+}
+
+.featuresRight h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: white;
+}
+
+.featuresRight p {
+  color: #ccfbf1;
   line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+
+.featuresRightBadge {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
 }
 
 /* Connectivity Section */
@@ -222,22 +309,54 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 40px;
   margin-top: 60px;
+  position: relative;
+}
+
+.timelineLine {
+  position: absolute;
+  top: 32px;
+  left: 15%;
+  right: 15%;
+  height: 2px;
+  background: #e2e8f0;
+  z-index: 1;
 }
 
 .stepCard {
   text-align: center;
   position: relative;
+  z-index: 2;
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.stepIconWrapper {
+  width: 64px;
+  height: 64px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: -64px auto 24px;
+  color: #0077b6;
+}
+
+.stepIconWrapper svg {
+  width: 28px;
+  height: 28px;
 }
 
 .stepLabel {
-  display: inline-block;
-  background: #0077b6;
-  color: white;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 700;
-  padding: 6px 16px;
-  border-radius: 20px;
-  margin-bottom: 24px;
+  color: #0077b6;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
 }
 
 .stepTitle {
@@ -351,6 +470,13 @@
   margin-right: auto;
 }
 
+.ctaButtons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 32px;
+}
+
 .btnPrimaryLight {
   background-color: white;
   color: #023e8a;
@@ -365,6 +491,22 @@
 .btnPrimaryLight:hover {
   background-color: #f8fafc;
   transform: translateY(-2px);
+}
+
+.btnSecondaryLight {
+  background-color: transparent;
+  color: white;
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid white;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.btnSecondaryLight:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* Footer Section */
@@ -436,6 +578,12 @@
 }
 
 /* Responsive Styles */
+@media (max-width: 992px) {
+  .featuresLayout {
+    flex-direction: column;
+  }
+}
+
 @media (max-width: 768px) {
   .heroSection, .connectivitySection, .whyUsSection {
     flex-direction: column;
@@ -448,7 +596,12 @@
   
   .stepsGrid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 48px;
+    margin-top: 80px;
+  }
+
+  .timelineLine {
+    display: none;
   }
   
   .footerGrid {
@@ -457,5 +610,9 @@
   
   .featuresSection, .howItWorksSection, .ctaSection {
     padding: 40px 20px;
+  }
+
+  .featuresSubGrid {
+    grid-template-columns: 1fr;
   }
 }
