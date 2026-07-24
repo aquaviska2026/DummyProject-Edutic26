@@ -23,29 +23,27 @@ function Hero() {
   return (
     <div id="beranda" className={styles.heroSection}>
       <div className={styles.heroContent}>
-        <div className={styles.heroBadge}>Terobosan IoT Perikanan 2026</div>
+        <div className={styles.heroBadgeTop}>Pioneering Precision Aquaculture</div>
         <h1 className={styles.heroTitle}>
-          Pantau Tambak Cerdas,<br />
+          Teknologi &<br />
           <span className={styles.heroTitleHighlight}>Keunggulan</span> Kami
         </h1>
         <p className={styles.heroSubtitle}>
-          Solusi IoT end-to-end yang memberdayakan petambak dengan data real-time,
-          memastikan ekosistem air yang optimal untuk produktivitas hasil panen
-          dan pertumbuhan bisnis yang berkelanjutan.
+          Solusi IoT end-to-end yang memberdayakan petambak dengan data real-time, memastikan ekosistem air yang optimal untuk pertumbuhan maksimal dan risiko minimal.
         </p>
         <div className={styles.heroButtons}>
-          <Link href="/dashboard" className={styles.btnPrimary}>
+          <a href="#" className={styles.btnPrimary}>
             Eksplorasi Perangkat
-          </Link>
-          <a href="#carakerja" className={styles.btnSecondary}>
-            Lihat Dashboard
           </a>
+          <Link href="/dashboard" className={styles.btnSecondary}>
+            Lihat Dashboard
+          </Link>
         </div>
       </div>
       <div className={styles.heroImageContainer}>
         <div style={{ position: 'relative', width: '100%', maxWidth: '600px', height: '400px', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}>
           <Image
-            src="/hero_sensor.png"
+            src="/image/hero_sensor.png"
             alt="Ilustrasi Sensor Aquaviska"
             fill
             style={{ objectFit: 'cover' }}
@@ -62,10 +60,7 @@ function Features() {
     <div id="perangkat" className={styles.featuresSection}>
       <div className={styles.sectionHeader}>
         <h2 className={styles.sectionTitle}>Sensor Presisi Tinggi</h2>
-        <p className={styles.sectionSubtitle}>
-          Sistem modular kami mencakup rangkaian sensor tingkat industri untuk mengukur
-          parameter krusial budidaya air.
-        </p>
+        <p className={styles.sectionSubtitle}>Sistem modular kami mencakup rangkaian sensor tingkat industri yang dirancang untuk kondisi perairan yang menantang.</p>
       </div>
       <div className={styles.featuresLayout}>
         {/* Left Column */}
@@ -84,28 +79,28 @@ function Features() {
                 <BeakerIcon width={20} />
                 <h4>Derajat Keasaman (pH)</h4>
               </div>
-              <p className={styles.subFeatureDesc}>Resolusi hingga ±0.01 pH, untuk deteksi dini kondisi air yang spesifik.</p>
+              <p className={styles.subFeatureDesc}>Sensitivitas ±0.01 pH untuk deteksi dini ketidakseimbangan kimia.</p>
             </div>
             <div className={styles.subFeatureCard}>
               <div className={styles.subFeatureHeader}>
                 <SparklesIcon width={20} />
                 <h4>Dissolved Oxygen (DO)</h4>
               </div>
-              <p className={styles.subFeatureDesc}>Memastikan pasokan oksigen kritis bagi biota budidaya terjaga.</p>
+              <p className={styles.subFeatureDesc}>Memastikan pasokan oksigen kritis bagi biota laut tetap terjaga.</p>
             </div>
             <div className={styles.subFeatureCard}>
               <div className={styles.subFeatureHeader}>
                 <BeakerIcon width={20} />
                 <h4>TDS & Salinitas</h4>
               </div>
-              <p className={styles.subFeatureDesc}>Memantau kandungan padatan untuk dukungan ekosistem tepat.</p>
+              <p className={styles.subFeatureDesc}>Memantau kandungan padatan terlarut dengan akurasi digital.</p>
             </div>
             <div className={styles.subFeatureCard}>
               <div className={styles.subFeatureHeader}>
                 <FireIcon width={20} />
                 <h4>Suhu & Turbidity</h4>
               </div>
-              <p className={styles.subFeatureDesc}>Akurasi suhu presisi dan pengukur kekeruhan real-time.</p>
+              <p className={styles.subFeatureDesc}>Sensor suhu presisi dan pengukur kejernihan air (keruh).</p>
             </div>
           </div>
         </div>
@@ -115,8 +110,8 @@ function Features() {
           <SunIcon className={styles.featuresRightIcon} />
           <h3>Solar-Powered Autonomy</h3>
           <p>
-            Uptime 24/7 tanpa infrastruktur listrik eksternal. Perangkat menggunakan
-            panel surya untuk operasi sepanjang tahun.
+            Uptime 24/7 tanpa infrastruktur listrik eksternal. Perangkat mengisi daya di
+            siang hari untuk operasi sepanjang malam.
           </p>
           <div className={styles.featuresRightBadge}>
             <CheckCircleIcon width={16} />
@@ -147,7 +142,7 @@ function Connectivity() {
       <div className={styles.connImage}>
         <div style={{ position: 'relative', width: '100%', height: '300px', borderRadius: '12px', overflow: 'hidden' }}>
           <Image
-            src="/cloud_connectivity.png"
+            src="/image/cloud_connectivity.png"
             alt="Visualisasi Konektivitas Cloud"
             fill
             style={{ objectFit: 'cover' }}
@@ -201,19 +196,18 @@ function WhyUs() {
     <div id="manfaat" className={styles.whyUsSection}>
       <div className={styles.whyUsImage}>
         <Image
-          src="/pond_landscape.png"
+          src="/image/pond_landscape.png"
           alt="Pemandangan Tambak"
           fill
           style={{ objectFit: 'cover' }}
         />
-        <div className={styles.whyUsQuote}>
+        <div className={styles.whyUsQuoteBox}>
           <p className={styles.whyUsQuoteText}>
-            "Sejak pakai sistem cerdas ini, rasio kematian udang kami turun drastis
-            hingga 40% dan panen lebih stabil."
+            "Dengan Aquaviska, kami mengurangi kematian bibit hingga 40% di musim pertama."
           </p>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '12px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: '#94a3b8' }}></div>
-            <div className={styles.whyUsQuoteAuthor}>— Pak Ahmad, Petambak Rowo Jombor</div>
+          <div className={styles.whyUsQuoteAuthor}>
+            <div className={styles.authorAvatar}></div>
+            — Pak Ahmad, Petambak Rowo Jombor
           </div>
         </div>
       </div>
@@ -254,10 +248,9 @@ function WhyUs() {
 function CTA() {
   return (
     <div className={styles.ctaSection}>
-      <h2>Siap Mengoptimalkan Hasil Panen Anda?</h2>
-      <p>
-        Bergabunglah dengan petambak modern lainnya yang telah mentransformasi
-        kualitas tambak mereka dengan teknologi data Aquaviska.
+      <h2 className={styles.ctaTitle}>Siap Mengoptimalkan Hasil Panen Anda?</h2>
+      <p className={styles.ctaSubtitle}>
+        Konsultasikan kebutuhan teknologi tambak Anda dengan tim ahli kami secara gratis.
       </p>
       <div className={styles.ctaButtons}>
         <Link href="/contact" className={styles.btnPrimaryLight}>
@@ -278,14 +271,13 @@ function Footer() {
         <div className={styles.footerBrand}>
           <div className={styles.footerLogo}>Aquaviska</div>
           <p className={styles.footerDesc}>
-            Precise IoT for Aquaculture. Membawa presisi dan teknologi mutakhir ke
-            industri perikanan dengan solusi IoT sensor cerdas.
+            Precise IoT for Aquaculture. Memberdayakan industri perikanan dengan teknologi sensor mutakhir.
           </p>
         </div>
         
-        <div className={styles.footerCol}>
-          <h4>Navigasi Cepat</h4>
-          <ul>
+        <div>
+          <h4 className={styles.footerTitle}>Navigasi Cepat</h4>
+          <ul className={styles.footerLinks}>
             <li><a href="#beranda">Beranda</a></li>
             <li><a href="#perangkat">Perangkat</a></li>
             <li><a href="#carakerja">Cara Kerja</a></li>
@@ -293,17 +285,17 @@ function Footer() {
           </ul>
         </div>
         
-        <div className={styles.footerCol}>
-          <h4>Kontak Kami</h4>
-          <ul>
-            <li><a href="#"><EnvelopeIcon width={16} style={{ display: 'inline', marginRight: '8px', verticalAlign: 'text-bottom' }} /> aquaviska2026@gmail.com</a></li>
-            <li><a href="#"><MapPinIcon width={16} style={{ display: 'inline', marginRight: '8px', verticalAlign: 'text-bottom' }} /> Surakarta, Indonesia</a></li>
-          </ul>
+        <div>
+          <h4 className={styles.footerTitle}>Kontak Kami</h4>
+          <div className={styles.footerContact}>
+            <div style={{display:'flex', gap:'8px', alignItems:'center'}}><EnvelopeIcon width={16}/> contact@aquaviska.com</div>
+            <div style={{display:'flex', gap:'8px', alignItems:'center'}}><MapPinIcon width={16}/> Jakarta, Indonesia</div>
+          </div>
         </div>
       </div>
       
       <div className={styles.footerBottom}>
-        © {new Date().getFullYear()} Aquaviska. Hak Cipta Dilindungi. By AquaViska.
+        © 2026 Aquaviska. All rights reserved. Precise IoT for Aquaculture.
       </div>
     </footer>
   );

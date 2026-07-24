@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import Header from '@/components/Header';
+import styles from '@/components/dashboardComponents.module.css';
 import FeaturedCard from '@/components/FeaturedCard';
 import SensorCard from '@/components/SensorCard';
 
@@ -40,7 +40,12 @@ export default function Home() {
 
   return (
     <>
-      <Header />
+      <header className={styles.header}>
+        <div>
+          <h2 className={styles.headerTitle}>Live Monitor</h2>
+          <p className={styles.headerSubtitle}>Data real-time dari sensor kualitas air Aquaviska</p>
+        </div>
+      </header>
 
       <FeaturedCard
         score={currentWqi}

@@ -18,6 +18,17 @@
   max-width: 600px;
 }
 
+.heroBadgeTop {
+  display: inline-block;
+  background-color: #69f0ae; /* Light green from image */
+  color: #064e3b; /* Dark green text */
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
 .heroBadge {
   background-color: #e0f2fe;
   color: #0284c7;
@@ -75,19 +86,19 @@
 }
 
 .btnSecondary {
-  background-color: white;
-  color: #0077b6;
+  background-color: transparent;
+  color: #0f766e;
   padding: 14px 28px;
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
-  border: 1px solid #e2e8f0;
+  border: 2px solid #0f766e;
   transition: all 0.3s ease;
+  display: inline-block;
 }
 
 .btnSecondary:hover {
-  background-color: #f8fafc;
-  border-color: #cbd5e1;
+  background-color: #f0fdf4;
 }
 
 .heroImageContainer {
@@ -181,10 +192,9 @@
 }
 
 .subFeatureCard {
-  background: #f8fafc;
+  background: #f4f6fc; /* Very light purple/blue as in image */
   padding: 20px;
-  border-radius: 12px;
-  border: 1px solid #f1f5f9;
+  border-radius: 8px;
 }
 
 .subFeatureHeader {
@@ -302,6 +312,7 @@
 .howItWorksSection {
   padding: 80px 64px;
   background-color: white;
+  text-align: center;
 }
 
 .stepsGrid {
@@ -314,11 +325,11 @@
 
 .timelineLine {
   position: absolute;
-  top: 32px;
+  top: 64px; /* align with center of icons (margin-top 64 - 32 + 32 = 64) */
   left: 15%;
   right: 15%;
   height: 2px;
-  background: #e2e8f0;
+  background: #cbd5e1;
   z-index: 1;
 }
 
@@ -327,23 +338,25 @@
   position: relative;
   z-index: 2;
   background: white;
-  padding: 32px;
-  border-radius: 16px;
+  padding: 0 32px 32px 32px;
+  border-radius: 8px;
   border: 1px solid #e2e8f0;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  margin-top: 64px; /* to make room for icon */
 }
 
 .stepIconWrapper {
   width: 64px;
   height: 64px;
   background: white;
-  border: 2px solid #e2e8f0;
+  border: 1px solid #e2e8f0;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: -64px auto 24px;
-  color: #0077b6;
+  margin: -32px auto 24px;
+  color: #1e3a8a; /* dark blue */
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
 .stepIconWrapper svg {
@@ -387,27 +400,39 @@
   overflow: hidden;
 }
 
-.whyUsQuote {
+.whyUsQuoteBox {
   position: absolute;
   bottom: 32px;
   left: 32px;
-  right: 32px;
   background: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   padding: 24px;
-  border-radius: 16px;
+  border-radius: 12px;
+  max-width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
 .whyUsQuoteText {
-  font-size: 16px;
-  font-style: italic;
+  font-size: 14px;
   color: #1e293b;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
+  line-height: 1.5;
 }
 
 .whyUsQuoteAuthor {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
   font-weight: 600;
-  color: #0077b6;
+  color: #000;
+}
+
+.authorAvatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #cbd5e1;
 }
 
 .whyUsList {
@@ -423,8 +448,8 @@
 .whyUsItemIcon {
   width: 48px;
   height: 48px;
-  background: white;
-  color: #0077b6;
+  background-color: white;
+  border: 1px solid #e2e8f0;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -448,26 +473,26 @@
 
 /* CTA Section */
 .ctaSection {
-  padding: 80px 64px;
-  background: linear-gradient(135deg, #0077b6 0%, #023e8a 100%);
-  color: white;
   text-align: center;
+  padding: 80px 32px;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: white;
+  margin: 60px 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(2, 132, 199, 0.2);
 }
 
-.ctaSection h2 {
-  font-size: 40px;
+.ctaTitle {
+  font-size: 32px;
   font-weight: 700;
   margin-bottom: 16px;
-  color: white;
 }
 
-.ctaSection p {
-  font-size: 18px;
-  opacity: 0.9;
-  margin-bottom: 40px;
+.ctaSubtitle {
+  font-size: 16px;
+  color: #e0f2fe;
   max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
 }
 
 .ctaButtons {
@@ -511,9 +536,10 @@
 
 /* Footer Section */
 .footer {
-  background-color: #0f172a;
-  color: white;
-  padding: 60px 64px 20px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  padding: 60px 64px 32px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .footerGrid {
@@ -530,49 +556,54 @@
 .footerLogo {
   font-size: 24px;
   font-weight: 700;
-  color: white;
+  color: #0077b6;
   margin-bottom: 16px;
 }
 
 .footerDesc {
-  color: #94a3b8;
+  color: #64748b;
   line-height: 1.6;
+  max-width: 300px;
 }
 
-.footerCol h4 {
+.footerTitle {
   font-size: 16px;
   font-weight: 600;
-  margin-bottom: 20px;
-  color: white;
+  margin-bottom: 24px;
+  color: #1e293b;
 }
 
-.footerCol ul {
+.footerLinks {
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-.footerCol ul li {
+.footerLinks li {
   margin-bottom: 12px;
 }
 
-.footerCol ul li a {
-  color: #94a3b8;
+.footerLinks a {
+  color: #64748b;
   text-decoration: none;
-  transition: color 0.2s;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  transition: color 0.3s ease;
 }
 
-.footerCol ul li a:hover {
-  color: white;
+.footerLinks a:hover {
+  color: #0077b6;
+}
+
+.footerContact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #64748b;
 }
 
 .footerBottom {
-  border-top: 1px solid #1e293b;
-  padding-top: 20px;
   text-align: center;
+  padding-top: 32px;
+  border-top: 1px solid #e2e8f0;
   color: #64748b;
   font-size: 14px;
 }
