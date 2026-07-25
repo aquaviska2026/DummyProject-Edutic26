@@ -1,21 +1,41 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from '@/components/dashboardComponents.module.css';
 import FeaturedCard from '@/components/FeaturedCard';
 import SensorCard from '@/components/SensorCard';
 
+// data fetching from firebase
+import { db } from '@/components/lib/firebase';
+import { ref, onValue } from 'firebase/database';
 
 
 export default function Home() {
+
+  // State to hold sensor data
   const [data, setData] = useState({
-    ph: 9,
-    tds: 210,
-    do: 7.5,
-    turbidity: 2.1,
-    temperature: 2.8,
+    ph: 0,
+    tds: 0,
+    do: 0,
+    turbidity: 0,
+    temperature: 0
   });
 
+  // Fetch data from Firebase Realtime Database
+  useEffect(() => {
+    const dataRef = ref(db, 'sensors');
+    const unsubscribe = onValue(dataRef, (snapshot) => {
+      const newData = snapshot.val();
+      console.log('Data fetched from Firebase:', newData);
+      if (newData) {
+        setData(newData);
+      }
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  // Calculate Water Quality Index (WQI)
   const calculateWQI = (currentData: typeof data) => {
     const phScore = Math.max(0, 100 - (Math.abs(currentData.ph - 7) / 1.5 * 50));
     const tdsScore = Math.max(0, 100 - (currentData.tds / 300 * 30));
